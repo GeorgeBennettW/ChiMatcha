@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="24dp"
+    android:background="@color/white">
+    <View android:layout_width="40dp" android:layout_height="4dp"
+        android:background="@color/beige" android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="20dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:layout_marginBottom="20dp">
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="80dp" android:layout_height="80dp"
+            app:cardCornerRadius="16dp" app:cardElevation="0dp"
+            android:layout_marginEnd="16dp">
+            <ImageView android:id="@+id/iv_product" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:scaleType="centerCrop"
+                android:contentDescription="Product"/>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="6dp">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                    android:src="@drawable/ic_check" android:layout_marginEnd="6dp"
+                    android:contentDescription="Added"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Added to Bag!" android:textSize="14sp"
+                    android:textColor="@color/success"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tv_product_name"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textSize="13sp" android:textColor="@color/text_muted"
+                android:lineSpacingMultiplier="1.4"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_continue"
+            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:text="Back to Home" style="@style/Button.Outlined"
+            android:layout_marginEnd="8dp"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_view_bag"
+            android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:text="View Bag" style="@style/Button.Primary"/>
+    </LinearLayout>
+</LinearLayout>

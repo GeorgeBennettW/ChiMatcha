@@ -1,0 +1,542 @@
+[
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_matcha_mochi.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/matcha_mochi.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_signature_matcha_latte.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/signature_matcha_latte.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_track.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_track.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_sakura_matcha_latte.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/sakura_matcha_latte.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_gradient_progress.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/gradient_progress.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_icon_container.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_icon_container.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_timeline_dot_done.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/timeline_dot_done.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_minus.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_minus.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_star.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_star.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_gold_member.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_gold_member.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_btn_circle_green.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/btn_circle_green.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_account.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_account.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_branch_selector.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_branch_selector.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/anim_slide_in_right.xml.flat",
+        "source": "com.chimatcha.app-main-50:/anim/slide_in_right.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_branch.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_branch.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_branch3.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/branch3.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_card_cream.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_card_cream.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_chevron_right.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_chevron_right.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/anim_fade_out.xml.flat",
+        "source": "com.chimatcha.app-main-50:/anim/fade_out.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_menu.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_menu.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_selector_option_text.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/selector_option_text.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_hojicha_latte.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/hojicha_latte.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_gift.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_gift.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/anim_fade_in.xml.flat",
+        "source": "com.chimatcha.app-main-50:/anim/fade_in.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_heart.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_heart.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_btn_circle_white.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/btn_circle_white.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_order.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_order.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_pin.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_pin.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_pill_distance.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_pill_distance.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_pill_error.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_pill_error.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_welcome.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_welcome.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_item_branch.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/item_branch.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_map.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_map.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_gradient_cream_overlay.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/gradient_cream_overlay.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_search_bar.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_search_bar.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_chevron_down.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_chevron_down.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/anim_slide_out_left.xml.flat",
+        "source": "com.chimatcha.app-main-50:/anim/slide_out_left.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_bottom_sheet_added.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/bottom_sheet_added.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_trash.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_trash.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_item_order.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/item_order.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_map_placeholder.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_map_placeholder.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_selector_option_bg.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/selector_option_bg.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_card_white_rounded.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_card_white_rounded.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_play.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_play.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_order_tab_selector.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_order_tab_selector.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_home.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_home.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_signup.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_signup.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/anim_slide_out_right.xml.flat",
+        "source": "com.chimatcha.app-main-50:/anim/slide_out_right.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_order_number_pill.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_order_number_pill.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/menu_bottom_nav_menu.xml.flat",
+        "source": "com.chimatcha.app-main-50:/menu/bottom_nav_menu.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_matcha_frappe.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/matcha_frappe.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_item_cart.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/item_cart.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_addon_selected.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_addon_selected.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_dialog_time_picker.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/dialog_time_picker.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/color_selector_chip_text.xml.flat",
+        "source": "com.chimatcha.app-main-50:/color/selector_chip_text.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_account.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_account.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_wallet.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_wallet.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/color_selector_chip_bg.xml.flat",
+        "source": "com.chimatcha.app-main-50:/color/selector_chip_bg.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_order_tab_container.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_order_tab_container.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_chip_selected.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_chip_selected.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_bag.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_bag.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/navigation_nav_graph.xml.flat",
+        "source": "com.chimatcha.app-main-50:/navigation/nav_graph.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_card.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_card.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_help.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_help.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_detail.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_detail.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-xxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-xxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/color_order_tab_text.xml.flat",
+        "source": "com.chimatcha.app-main-50:/color/order_tab_text.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-xxxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/font_playfair_bold.ttf.flat",
+        "source": "com.chimatcha.app-main-50:/font/playfair_bold.ttf"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_order_success_icon.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/order_success_icon.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_bag.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_bag.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-mdpi_ic_launcher_foreground.png.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-mdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_input_cream.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_input_cream.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_share.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_share.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_timeline_check.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_timeline_check.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_profile_ring.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_profile_ring.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_gradient_gold_horizontal.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/gradient_gold_horizontal.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_pickup_toggle_unselected.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_pickup_toggle_unselected.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_back.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_back.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_pickup_toggle_selected.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_pickup_toggle_selected.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_branch1.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/branch1.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_payment_selected.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_payment_selected.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_tag.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_tag.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_item_product.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/item_product.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/color_selector_option_text.xml.flat",
+        "source": "com.chimatcha.app-main-50:/color/selector_option_text.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_strawberry_matcha_latte.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/strawberry_matcha_latte.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_leaf.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_leaf.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_matcha_cheesecake.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/matcha_cheesecake.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_check.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_check.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-xhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_activity_main.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_banner_rewards_green.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/banner_rewards_green.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_search.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_search.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_btn_circle_beige.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/btn_circle_beige.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_settings.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_settings.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/anim_slide_in_left.xml.flat",
+        "source": "com.chimatcha.app-main-50:/anim/slide_in_left.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_circle_green_subtle.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/circle_green_subtle.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_splash_gradient.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_splash_gradient.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_user.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_user.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-hdpi_ic_launcher_foreground.png.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-hdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_activity_splash.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/activity_splash.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_chip_unselected.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_chip_unselected.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_logout.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_logout.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/color_selector_addon_text.xml.flat",
+        "source": "com.chimatcha.app-main-50:/color/selector_addon_text.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_timeline_dot_pending.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/timeline_dot_pending.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_order.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_order.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_selector_addon_text.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/selector_addon_text.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_chi_matcha_logo.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/chi_matcha_logo.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_home.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_home.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_pill_gold.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_pill_gold.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_pill_green.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_pill_green.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_branch_selected.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_branch_selected.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_plus.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_plus.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_login.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_login.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/color_selector_pickup_text.xml.flat",
+        "source": "com.chimatcha.app-main-50:/color/selector_pickup_text.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_selector_addon_bg.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/selector_addon_bg.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_pickup_toggle_selector.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_pickup_toggle_selector.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.chimatcha.app-main-50:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/layout_fragment_success.xml.flat",
+        "source": "com.chimatcha.app-main-50:/layout/fragment_success.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_icon_container_red.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_icon_container_red.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/color_bottom_nav_color.xml.flat",
+        "source": "com.chimatcha.app-main-50:/color/bottom_nav_color.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_clock.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_clock.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_banner_sakura_matcha_latte.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/banner_sakura_matcha_latte.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ice_pure_matcha.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ice_pure_matcha.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_success_icon.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_success_icon.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_bg_payment_unselected.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/bg_payment_unselected.xml"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_branch2.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/branch2.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_profile_picture.png.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/profile_picture.png"
+    },
+    {
+        "merged": "com.chimatcha.app-debug-48:/drawable_ic_bell.xml.flat",
+        "source": "com.chimatcha.app-main-50:/drawable/ic_bell.xml"
+    }
+]

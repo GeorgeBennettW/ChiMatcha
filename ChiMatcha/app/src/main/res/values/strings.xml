@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chi Matcha</string>
+    <string name="tagline">Pure Matcha, Crafted Fresh.</string>
+    <string name="welcome_title">Welcome to\nChi Matcha</string>
+    <string name="welcome_subtitle">Order fresh matcha, customize your drink, and skip the queue.</string>
+    <string name="btn_login">Login</string>
+    <string name="btn_signup">Sign Up</string>
+    <string name="btn_guest">Continue as Guest →</string>
+    <string name="btn_place_order">Place Order</string>
+    <string name="home_greeting">Good morning</string>
+    <string name="home_subtitle">What\'s your matcha order today?</string>
+    <string name="featured_label">Featured Today</string>
+    <string name="rewards_title">Chi Rewards</string>
+    <string name="rewards_subtitle">Earn points with every order</string>
+</resources>

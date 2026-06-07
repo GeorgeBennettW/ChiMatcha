@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_cream">
+    <!-- Toolbar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="16dp" android:paddingEnd="16dp">
+        <ImageButton android:id="@+id/btn_back"
+            android:layout_width="40dp" android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_back" android:contentDescription="Back"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Branch Location"
+            android:textSize="18sp" android:textColor="@color/dark_green"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+    <!-- Search -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/bg_search_bar"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:paddingStart="14dp" android:paddingEnd="14dp">
+        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+            android:src="@drawable/ic_search" android:layout_marginEnd="8dp"
+            android:contentDescription="Search"/>
+        <EditText android:id="@+id/et_search"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:hint="Search branches..." android:background="@null"
+            android:textSize="13sp" android:singleLine="true"/>
+    </LinearLayout>
+    <!-- Map Placeholder -->
+    <FrameLayout android:layout_width="match_parent" android:layout_height="180dp"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_map_placeholder"
+        android:clipChildren="false">
+
+        <!-- Subtle grid lines to suggest a map -->
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:layout_gravity="top" android:layout_marginTop="45dp"
+            android:background="#15FFFFFF"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:layout_gravity="top" android:layout_marginTop="90dp"
+            android:background="#15FFFFFF"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:layout_gravity="top" android:layout_marginTop="135dp"
+            android:background="#15FFFFFF"/>
+        <View android:layout_width="1dp" android:layout_height="match_parent"
+            android:layout_gravity="start" android:layout_marginStart="90dp"
+            android:background="#15FFFFFF"/>
+        <View android:layout_width="1dp" android:layout_height="match_parent"
+            android:layout_gravity="start" android:layout_marginStart="190dp"
+            android:background="#15FFFFFF"/>
+        <View android:layout_width="1dp" android:layout_height="match_parent"
+            android:layout_gravity="start" android:layout_marginStart="290dp"
+            android:background="#15FFFFFF"/>
+
+        <!-- Road suggestion lines -->
+        <View android:layout_width="match_parent" android:layout_height="3dp"
+            android:layout_gravity="top" android:layout_marginTop="68dp"
+            android:background="#20FFFFFF"/>
+        <View android:layout_width="3dp" android:layout_height="match_parent"
+            android:layout_gravity="start" android:layout_marginStart="150dp"
+            android:background="#20FFFFFF"/>
+
+        <!-- Branch pin 1 — Central Park (left-center) -->
+        <LinearLayout
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="38dp" android:layout_marginTop="54dp"
+            android:orientation="vertical" android:gravity="center_horizontal">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_white_rounded"
+                android:paddingStart="6dp" android:paddingEnd="6dp"
+                android:paddingTop="3dp" android:paddingBottom="3dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="2dp">
+                <ImageView android:layout_width="10dp" android:layout_height="10dp"
+                    android:src="@drawable/ic_pin" android:tint="@color/gold"
+                    android:layout_marginEnd="3dp" android:contentDescription="Pin"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Central Park" android:textSize="9sp"
+                    android:textColor="@color/dark_green"/>
+            </LinearLayout>
+            <View android:layout_width="2dp" android:layout_height="8dp"
+                android:background="@color/gold" android:layout_gravity="center_horizontal"/>
+            <View android:layout_width="6dp" android:layout_height="6dp"
+                android:background="@color/gold" android:layout_gravity="center_horizontal"/>
+        </LinearLayout>
+
+        <!-- Branch pin 2 — Grand Indonesia (center-top) -->
+        <LinearLayout
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="155dp" android:layout_marginTop="28dp"
+            android:orientation="vertical" android:gravity="center_horizontal">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_white_rounded"
+                android:paddingStart="6dp" android:paddingEnd="6dp"
+                android:paddingTop="3dp" android:paddingBottom="3dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="2dp">
+                <ImageView android:layout_width="10dp" android:layout_height="10dp"
+                    android:src="@drawable/ic_pin" android:tint="@color/gold"
+                    android:layout_marginEnd="3dp" android:contentDescription="Pin"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Grand Indonesia" android:textSize="9sp"
+                    android:textColor="@color/dark_green"/>
+            </LinearLayout>
+            <View android:layout_width="2dp" android:layout_height="8dp"
+                android:background="@color/gold" android:layout_gravity="center_horizontal"/>
+            <View android:layout_width="6dp" android:layout_height="6dp"
+                android:background="@color/gold" android:layout_gravity="center_horizontal"/>
+        </LinearLayout>
+
+        <!-- Branch pin 3 — Senayan (right-bottom) -->
+        <LinearLayout
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_marginStart="265dp" android:layout_marginTop="90dp"
+            android:orientation="vertical" android:gravity="center_horizontal">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_white_rounded"
+                android:paddingStart="6dp" android:paddingEnd="6dp"
+                android:paddingTop="3dp" android:paddingBottom="3dp"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:layout_marginBottom="2dp">
+                <ImageView android:layout_width="10dp" android:layout_height="10dp"
+                    android:src="@drawable/ic_pin" android:tint="@color/gold"
+                    android:layout_marginEnd="3dp" android:contentDescription="Pin"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Senayan" android:textSize="9sp"
+                    android:textColor="@color/dark_green"/>
+            </LinearLayout>
+            <View android:layout_width="2dp" android:layout_height="8dp"
+                android:background="@color/gold" android:layout_gravity="center_horizontal"/>
+            <View android:layout_width="6dp" android:layout_height="6dp"
+                android:background="@color/gold" android:layout_gravity="center_horizontal"/>
+        </LinearLayout>
+
+        <!-- Bottom status bar -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="#55000000"
+            android:paddingStart="14dp" android:paddingEnd="14dp"
+            android:paddingTop="8dp" android:paddingBottom="8dp"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:layout_width="14dp" android:layout_height="14dp"
+                android:src="@drawable/ic_map" android:tint="@color/gold"
+                android:contentDescription="Map" android:layout_marginEnd="6dp"/>
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Jakarta Area · 3 Branches" android:textSize="11sp"
+                android:textColor="@color/white"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Open in Maps →" android:textSize="11sp"
+                android:textColor="@color/gold"/>
+        </LinearLayout>
+    </FrameLayout>
+    <!-- Branch List -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_branches"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="16dp" android:paddingEnd="16dp"
+        android:clipToPadding="false"/>
+</LinearLayout>

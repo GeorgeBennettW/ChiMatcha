@@ -1,0 +1,1429 @@
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\bag\BagFragment.java:114: Warning: Implicitly using the default locale is a common source of bugs: Use toUpperCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+            String code = etPromo.getText().toString().trim().toUpperCase();
+                                                              ~~~~~~~~~~~
+
+   Explanation for issues of type "DefaultLocale":
+   Calling String#toLowerCase() or #toUpperCase() without specifying an
+   explicit locale is a common source of bugs. The reason for that is that
+   those methods will use the current locale on the user's device, and even
+   though the code appears to work correctly when you are developing the app,
+   it will fail in some locales. For example, in the Turkish locale, the
+   uppercase replacement for i is not I.
+
+   If you want the methods to just perform ASCII replacement, for example to
+   convert an enum name, call String#toUpperCase(Locale.ROOT) instead. If you
+   really want to use the current locale, call
+   String#toUpperCase(Locale.getDefault()) instead.
+
+   https://developer.android.com/reference/java/util/Locale.html#default_locale
+
+D:\Project UX\test\ChiMatcha\app\build.gradle:12: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk 34
+        ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\SplashActivity.java:14: Warning: The application should not provide its own launch screen [CustomSplashScreen]
+public class SplashActivity extends AppCompatActivity {
+             ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "CustomSplashScreen":
+   Starting in Android 12 (API 31+), the application's Launch Screen is
+   provided by the system and the application should not create its own,
+   otherwise the user will see two splashscreens. Please check the
+   SplashScreen class to check how the Splash Screen can be controlled and
+   customized.
+
+   https://developer.android.com/guide/topics/ui/splash-screen
+
+D:\Project UX\test\ChiMatcha\app\build.gradle:28: Warning: A newer version of androidx.appcompat:appcompat than 1.6.1 is available: 1.7.1 [GradleDependency]
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\build.gradle:29: Warning: A newer version of com.google.android.material:material than 1.11.0 is available: 1.14.0 [GradleDependency]
+    implementation 'com.google.android.material:material:1.11.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\build.gradle:30: Warning: A newer version of androidx.constraintlayout:constraintlayout than 2.1.4 is available: 2.2.1 [GradleDependency]
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\build.gradle:31: Warning: A newer version of androidx.recyclerview:recyclerview than 1.3.2 is available: 1.4.0 [GradleDependency]
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\build.gradle:34: Warning: A newer version of androidx.navigation:navigation-fragment than 2.7.7 is available: 2.9.8 [GradleDependency]
+    implementation 'androidx.navigation:navigation-fragment:2.7.7'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\build.gradle:35: Warning: A newer version of androidx.navigation:navigation-ui than 2.7.7 is available: 2.9.8 [GradleDependency]
+    implementation 'androidx.navigation:navigation-ui:2.7.7'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\build.gradle:37: Warning: A newer version of androidx.lifecycle:lifecycle-viewmodel than 2.7.0 is available: 2.10.0 [GradleDependency]
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.7.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\build.gradle:38: Warning: A newer version of androidx.lifecycle:lifecycle-livedata than 2.7.0 is available: 2.10.0 [GradleDependency]
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.7.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\build.gradle:40: Warning: A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.8.4 [GradleDependency]
+    implementation 'androidx.room:room-runtime:2.6.1'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\build.gradle:41: Warning: A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.8.4 [GradleDependency]
+    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\build.gradle:46: Warning: A newer version of androidx.viewpager2:viewpager2 than 1.0.0 is available: 1.1.0 [GradleDependency]
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\detail\AddedToBagBottomSheet.java:37: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+        int resId = getResources().getIdentifier(product.imageResName, "drawable",
+                                   ~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\adapter\BranchAdapter.java:57: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+        int resId = h.itemView.getContext().getResources().getIdentifier(
+                                                           ~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\adapter\CartItemAdapter.java:56: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+        int resId = h.itemView.getContext().getResources().getIdentifier(
+                                                           ~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\detail\DetailFragment.java:76: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+        int resId = getResources().getIdentifier(product.imageResName, "drawable", requireContext().getPackageName());
+                                   ~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\adapter\OrderAdapter.java:157: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+            int resId = ctx.getResources().getIdentifier(
+                                           ~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\adapter\OrderAdapter.java:164: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+        int fallback = ctx.getResources().getIdentifier(
+                                          ~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\adapter\ProductAdapter.java:44: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+        int resId = h.itemView.getContext().getResources().getIdentifier(
+                                                           ~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\track\TrackFragment.java:83: Warning: Use of this function is discouraged because resource reflection makes it harder to perform build optimizations and compile-time verification of code. It is much more efficient to retrieve resources by identifier (e.g. R.foo.bar) than by name (e.g. getIdentifier("bar", "foo", null)). [DiscouragedApi]
+            int resId = requireContext().getResources().getIdentifier(
+                                                        ~~~~~~~~~~~~~
+
+   Explanation for issues of type "DiscouragedApi":
+   Discouraged APIs are allowed and are not deprecated, but they may be unfit
+   for common use (e.g. due to slow performance or subtle behavior).
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_order.xml:50: Error: Must use app:tint instead of android:tint [UseAppTint from androidx.appcompat]
+            android:tint="@color/beige"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:60: Error: Must use app:tint instead of android:tint [UseAppTint from androidx.appcompat]
+                            android:tint="@color/gold_light"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseAppTint":
+   ImageView or ImageButton uses android:tint instead of app:tint
+
+   Vendor: Android Open Source Project
+   Identifier: androidx.appcompat
+   Feedback: https://issuetracker.google.com/issues/new?component=460343
+
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\adapter\BranchAdapter.java:70: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+            notifyDataSetChanged();
+            ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NotifyDataSetChanged":
+   The RecyclerView adapter's onNotifyDataSetChanged method does not specify
+   what about the data set has changed, forcing any observers to assume that
+   all existing items and structure may no longer be valid. `LayoutManager`s
+   will be forced to fully rebind and relayout all visible views.
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\bottom_sheet_added.xml:23: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+             ~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:38: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+         ~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:55: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                     ~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:67: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                     ~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_branch.xml:30: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+             ~~~~~~~~~~~~
+
+   Explanation for issues of type "UseCompoundDrawables":
+   A LinearLayout which contains an ImageView and a TextView can be more
+   efficiently handled as a compound drawable (a single TextView, using the
+   drawableTop, drawableLeft, drawableRight and/or drawableBottom attributes
+   to draw one or more images adjacent to the text).
+
+   If the two widgets are offset from each other with margins, this can be
+   replaced with a drawablePadding attribute.
+
+   There's a lint quickfix to perform this conversion in the Eclipse plugin.
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:93: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                     ~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:114: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                     ~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:135: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                     ~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_order.xml:52: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+        <LinearLayout
+         ~~~~~~~~~~~~
+
+   Explanation for issues of type "DisableBaselineAlignment":
+   When a LinearLayout is used to distribute the space proportionally between
+   nested layouts, the baseline alignment property should be turned off to
+   make the layout computation faster.
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\activity_main.xml:7: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme_ChiMatcha) [Overdraw]
+    android:background="@color/bg_cream">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\bottom_sheet_added.xml:6: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:background="@color/white">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:5: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:orientation="vertical" android:background="@color/bg_cream">
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:7: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:background="@color/bg_cream">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:4: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:orientation="vertical" android:background="@color/bg_cream">
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:7: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:background="@color/bg_cream">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:7: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:background="@color/bg_cream">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:5: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:background="@color/bg_cream"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_menu.xml:7: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:background="@color/bg_cream">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_order.xml:4: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:orientation="vertical" android:background="@color/bg_cream">
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:6: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:background="@color/bg_cream"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_success.xml:5: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:orientation="vertical" android:background="@color/bg_cream"
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:5: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:orientation="vertical" android:background="@color/bg_cream">
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_welcome.xml:6: Warning: Possible overdraw: Root element paints background @color/bg_cream with a theme that also paints a background (inferred theme is @style/Theme.ChiMatcha) [Overdraw]
+    android:background="@color/bg_cream">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\bg_card_white.xml:2: Warning: The resource R.drawable.bg_card_white appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\bg_dark_green_card.xml:2: Warning: The resource R.drawable.bg_dark_green_card appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\bg_matcha_green_card.xml:2: Warning: The resource R.drawable.bg_matcha_green_card appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\bg_order_status_dark.xml:2: Warning: The resource R.drawable.bg_order_status_dark appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\bg_rewards_banner.xml:2: Warning: The resource R.drawable.bg_rewards_banner appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\bg_selected_badge.xml:2: Warning: The resource R.drawable.bg_selected_badge appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\bg_tab_selected.xml:2: Warning: The resource R.drawable.bg_tab_selected appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\bg_tab_unselected.xml:2: Warning: The resource R.drawable.bg_tab_unselected appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\branch1.png: Warning: The resource R.drawable.branch1 appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\branch2.png: Warning: The resource R.drawable.branch2 appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\branch3.png: Warning: The resource R.drawable.branch3 appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\colors.xml:6: Warning: The resource R.color.light_green appears to be unused [UnusedResources]
+    <color name="light_green">#2D6B4A</color>
+           ~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\colors.xml:29: Warning: The resource R.color.overlay_dark appears to be unused [UnusedResources]
+    <color name="overlay_dark">#80033621</color>
+           ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\colors.xml:30: Warning: The resource R.color.modal_scrim appears to be unused [UnusedResources]
+    <color name="modal_scrim">#73033621</color>
+           ~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\colors.xml:33: Warning: The resource R.color.purple_200 appears to be unused [UnusedResources]
+    <color name="purple_200">#FFBB86FC</color>
+           ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\colors.xml:34: Warning: The resource R.color.purple_500 appears to be unused [UnusedResources]
+    <color name="purple_500">#FF6200EE</color>
+           ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\colors.xml:35: Warning: The resource R.color.purple_700 appears to be unused [UnusedResources]
+    <color name="purple_700">#FF3700B3</color>
+           ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\colors.xml:36: Warning: The resource R.color.teal_200 appears to be unused [UnusedResources]
+    <color name="teal_200">#FF03DAC5</color>
+           ~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\colors.xml:37: Warning: The resource R.color.teal_700 appears to be unused [UnusedResources]
+    <color name="teal_700">#FF018786</color>
+           ~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\colors.xml:38: Warning: The resource R.color.black appears to be unused [UnusedResources]
+    <color name="black">#FF000000</color>
+           ~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:4: Warning: The resource R.dimen.radius_sm appears to be unused [UnusedResources]
+    <dimen name="radius_sm">10dp</dimen>
+           ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:5: Warning: The resource R.dimen.radius_md appears to be unused [UnusedResources]
+    <dimen name="radius_md">14dp</dimen>
+           ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:6: Warning: The resource R.dimen.radius_lg appears to be unused [UnusedResources]
+    <dimen name="radius_lg">18dp</dimen>
+           ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:7: Warning: The resource R.dimen.radius_xl appears to be unused [UnusedResources]
+    <dimen name="radius_xl">22dp</dimen>
+           ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:8: Warning: The resource R.dimen.radius_card appears to be unused [UnusedResources]
+    <dimen name="radius_card">24dp</dimen>
+           ~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:11: Warning: The resource R.dimen.space_xs appears to be unused [UnusedResources]
+    <dimen name="space_xs">4dp</dimen>
+           ~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:12: Warning: The resource R.dimen.space_sm appears to be unused [UnusedResources]
+    <dimen name="space_sm">8dp</dimen>
+           ~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:13: Warning: The resource R.dimen.space_md appears to be unused [UnusedResources]
+    <dimen name="space_md">14dp</dimen>
+           ~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:14: Warning: The resource R.dimen.space_lg appears to be unused [UnusedResources]
+    <dimen name="space_lg">20dp</dimen>
+           ~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:15: Warning: The resource R.dimen.space_xl appears to be unused [UnusedResources]
+    <dimen name="space_xl">28dp</dimen>
+           ~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:18: Warning: The resource R.dimen.text_caption appears to be unused [UnusedResources]
+    <dimen name="text_caption">11sp</dimen>
+           ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:19: Warning: The resource R.dimen.text_small appears to be unused [UnusedResources]
+    <dimen name="text_small">12sp</dimen>
+           ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:20: Warning: The resource R.dimen.text_body appears to be unused [UnusedResources]
+    <dimen name="text_body">13sp</dimen>
+           ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:21: Warning: The resource R.dimen.text_subtitle appears to be unused [UnusedResources]
+    <dimen name="text_subtitle">15sp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:22: Warning: The resource R.dimen.text_title appears to be unused [UnusedResources]
+    <dimen name="text_title">22sp</dimen>
+           ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:23: Warning: The resource R.dimen.text_headline appears to be unused [UnusedResources]
+    <dimen name="text_headline">26sp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:24: Warning: The resource R.dimen.text_display appears to be unused [UnusedResources]
+    <dimen name="text_display">34sp</dimen>
+           ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:27: Warning: The resource R.dimen.elev_sm appears to be unused [UnusedResources]
+    <dimen name="elev_sm">2dp</dimen>
+           ~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:28: Warning: The resource R.dimen.elev_md appears to be unused [UnusedResources]
+    <dimen name="elev_md">4dp</dimen>
+           ~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\dimens.xml:29: Warning: The resource R.dimen.elev_lg appears to be unused [UnusedResources]
+    <dimen name="elev_lg">8dp</dimen>
+           ~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\divider_beige.xml:2: Warning: The resource R.drawable.divider_beige appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\divider_gold.xml:2: Warning: The resource R.drawable.divider_gold appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\hojicha_latte.png: Warning: The resource R.drawable.hojicha_latte appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\ic_launcher_foreground_centered.xml:2: Warning: The resource R.drawable.ic_launcher_foreground_centered appears to be unused [UnusedResources]
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-hdpi\ic_launcher_round.png: Warning: The resource R.mipmap.ic_launcher_round appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\ice_pure_matcha.png: Warning: The resource R.drawable.ice_pure_matcha appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\launch_logo_centered.xml:2: Warning: The resource R.drawable.launch_logo_centered appears to be unused [UnusedResources]
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\matcha_cheesecake.png: Warning: The resource R.drawable.matcha_cheesecake appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\matcha_frappe.png: Warning: The resource R.drawable.matcha_frappe appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\matcha_mochi.png: Warning: The resource R.drawable.matcha_mochi appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\order_sucess_icon.png: Warning: The resource R.drawable.order_sucess_icon appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\selector_addon_text.xml:2: Warning: The resource R.drawable.selector_addon_text appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\selector_option_text.xml:2: Warning: The resource R.drawable.selector_option_text appears to be unused [UnusedResources]
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+^
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\signature_matcha_latte.png: Warning: The resource R.drawable.signature_matcha_latte appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\strawberry_matcha_latte.png: Warning: The resource R.drawable.strawberry_matcha_latte appears to be unused [UnusedResources]
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:3: Warning: The resource R.string.app_name appears to be unused [UnusedResources]
+    <string name="app_name">Chi Matcha</string>
+            ~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:4: Warning: The resource R.string.tagline appears to be unused [UnusedResources]
+    <string name="tagline">Pure Matcha, Crafted Fresh.</string>
+            ~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:5: Warning: The resource R.string.welcome_title appears to be unused [UnusedResources]
+    <string name="welcome_title">Welcome to\nChi Matcha</string>
+            ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:6: Warning: The resource R.string.welcome_subtitle appears to be unused [UnusedResources]
+    <string name="welcome_subtitle">Order fresh matcha, customize your drink, and skip the queue.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:7: Warning: The resource R.string.btn_login appears to be unused [UnusedResources]
+    <string name="btn_login">Login</string>
+            ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:8: Warning: The resource R.string.btn_signup appears to be unused [UnusedResources]
+    <string name="btn_signup">Sign Up</string>
+            ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:9: Warning: The resource R.string.btn_guest appears to be unused [UnusedResources]
+    <string name="btn_guest">Continue as Guest →</string>
+            ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:10: Warning: The resource R.string.btn_place_order appears to be unused [UnusedResources]
+    <string name="btn_place_order">Place Order</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:11: Warning: The resource R.string.home_greeting appears to be unused [UnusedResources]
+    <string name="home_greeting">Good morning</string>
+            ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:12: Warning: The resource R.string.home_subtitle appears to be unused [UnusedResources]
+    <string name="home_subtitle">What\'s your matcha order today?</string>
+            ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:13: Warning: The resource R.string.featured_label appears to be unused [UnusedResources]
+    <string name="featured_label">Featured Today</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:14: Warning: The resource R.string.rewards_title appears to be unused [UnusedResources]
+    <string name="rewards_title">Chi Rewards</string>
+            ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\strings.xml:15: Warning: The resource R.string.rewards_subtitle appears to be unused [UnusedResources]
+    <string name="rewards_subtitle">Earn points with every order</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\themes.xml:54: Warning: The resource R.style.Text_Display appears to be unused [UnusedResources]
+    <style name="Text.Display" parent="">
+           ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\themes.xml:59: Warning: The resource R.style.Text_Title appears to be unused [UnusedResources]
+    <style name="Text.Title" parent="">
+           ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\themes.xml:64: Warning: The resource R.style.Text_Body appears to be unused [UnusedResources]
+    <style name="Text.Body" parent="">
+           ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\themes.xml:71: Warning: The resource R.style.OptionChip appears to be unused [UnusedResources]
+    <style name="OptionChip" parent="Widget.Material3.Button.OutlinedButton">
+           ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\values\themes.xml:84: Warning: The resource R.style.AddonChip appears to be unused [UnusedResources]
+    <style name="AddonChip" parent="Widget.Material3.Button.OutlinedButton">
+           ~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:38: Warning: This LinearLayout layout or its FrameLayout parent is unnecessary; transfer the background attribute to the other view [UselessParent]
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+         ~~~~~~~~~~~~
+
+   Explanation for issues of type "UselessParent":
+   A layout with children that has no siblings, is not a scrollview or a root
+   layout, and does not have a background, can be removed and have its
+   children moved directly into the parent for a flatter and more efficient
+   layout hierarchy.
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-hdpi\ic_launcher.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-mdpi\ic_launcher.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-xhdpi\ic_launcher.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-xxhdpi\ic_launcher.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-xxxhdpi\ic_launcher.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-hdpi\ic_launcher_round.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-mdpi\ic_launcher_round.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-xhdpi\ic_launcher_round.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-xxhdpi\ic_launcher_round.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-xxxhdpi\ic_launcher_round.png: Warning: Launcher icon used as round icon did not have a circular shape [IconLauncherShape]
+
+   Explanation for issues of type "IconLauncherShape":
+   According to the Android Design Guide
+   (https://d.android.com/r/studio-ui/designer/material/iconography) your
+   launcher icons should "use a distinct silhouette", a "three-dimensional,
+   front view, with a slight perspective as if viewed from above, so that
+   users perceive some depth."
+
+   The unique silhouette implies that your launcher icon should not be a
+   filled square.
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\banner_rewards_green.png: Warning: Found bitmap drawable res/drawable/banner_rewards_green.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\banner_sakura_matcha_latte.png: Warning: Found bitmap drawable res/drawable/banner_sakura_matcha_latte.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\branch1.png: Warning: Found bitmap drawable res/drawable/branch1.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\branch2.png: Warning: Found bitmap drawable res/drawable/branch2.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\branch3.png: Warning: Found bitmap drawable res/drawable/branch3.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\chi_matcha_logo.png: Warning: Found bitmap drawable res/drawable/chi_matcha_logo.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\chi_matcha_mark.png: Warning: Found bitmap drawable res/drawable/chi_matcha_mark.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\hojicha_latte.png: Warning: Found bitmap drawable res/drawable/hojicha_latte.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\ice_pure_matcha.png: Warning: Found bitmap drawable res/drawable/ice_pure_matcha.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\matcha_cheesecake.png: Warning: Found bitmap drawable res/drawable/matcha_cheesecake.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\matcha_frappe.png: Warning: Found bitmap drawable res/drawable/matcha_frappe.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\matcha_mochi.png: Warning: Found bitmap drawable res/drawable/matcha_mochi.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\order_success_icon.png: Warning: Found bitmap drawable res/drawable/order_success_icon.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\order_sucess_icon.png: Warning: Found bitmap drawable res/drawable/order_sucess_icon.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\profile_picture.png: Warning: Found bitmap drawable res/drawable/profile_picture.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\sakura_matcha_latte.png: Warning: Found bitmap drawable res/drawable/sakura_matcha_latte.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\signature_matcha_latte.png: Warning: Found bitmap drawable res/drawable/signature_matcha_latte.png in densityless folder [IconLocation]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\strawberry_matcha_latte.png: Warning: Found bitmap drawable res/drawable/strawberry_matcha_latte.png in densityless folder [IconLocation]
+
+   Explanation for issues of type "IconLocation":
+   The res/drawable folder is intended for density-independent graphics such
+   as shapes defined in XML. For bitmaps, move it to drawable-mdpi and
+   consider providing higher and lower resolution versions in drawable-ldpi,
+   drawable-hdpi and drawable-xhdpi. If the icon really is density independent
+   (for example a solid color) you can place it in drawable-nodpi.
+
+   https://developer.android.com/guide/practices/screens_support.html
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-hdpi\ic_launcher_round.png: Warning: The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png [IconDuplicates]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-mdpi\ic_launcher_round.png: Warning: The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png [IconDuplicates]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-xhdpi\ic_launcher_round.png: Warning: The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png [IconDuplicates]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-xxhdpi\ic_launcher_round.png: Warning: The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png [IconDuplicates]
+D:\Project UX\test\ChiMatcha\app\src\main\res\mipmap-xxxhdpi\ic_launcher_round.png: Warning: The following unrelated icon files have identical contents: ic_launcher.png, ic_launcher_round.png [IconDuplicates]
+
+   Explanation for issues of type "IconDuplicates":
+   If an icon is repeated under different names, you can consolidate and just
+   use one of the icons and delete the others to make your application
+   smaller. However, duplicated icons usually are not intentional and can
+   sometimes point to icons that were accidentally overwritten or accidentally
+   not updated.
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\banner_rewards_green.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\banner_sakura_matcha_latte.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\branch1.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\branch2.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\branch3.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\hojicha_latte.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\ice_pure_matcha.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\matcha_cheesecake.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\matcha_frappe.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\matcha_mochi.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\order_sucess_icon.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\sakura_matcha_latte.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\signature_matcha_latte.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+D:\Project UX\test\ChiMatcha\app\src\main\res\drawable\strawberry_matcha_latte.png: Warning: Misleading file extension; named .png but the file format is JPEG [IconExtension]
+
+   Explanation for issues of type "IconExtension":
+   Ensures that icons have the correct file extension (e.g. a .png file is
+   really in the PNG format and not for example a GIF file named .png).
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:28: Warning: This text field does not specify an inputType [TextFields]
+        <EditText android:id="@+id/et_search"
+         ~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_menu.xml:23: Warning: This text field does not specify an inputType [TextFields]
+            <EditText android:id="@+id/et_search" android:layout_width="match_parent"
+             ~~~~~~~~
+
+   Explanation for issues of type "TextFields":
+   Providing an inputType attribute on a text field improves usability because
+   depending on the data to be input, optimized keyboards can be shown to the
+   user (such as just digits and parentheses for a phone number). 
+
+   The lint detector also looks at the id of the view, and if the id offers a
+   hint of the purpose of the field (for example, the id contains the phrase
+   phone or email), then lint will also ensure that the inputType contains the
+   corresponding type attributes.
+
+   If you really want to keep the text field generic, you can suppress this
+   warning by setting inputType="text".
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:74: Warning: Avoid using sizes smaller than 11sp: 10sp [SmallSp]
+                    android:text="NEW ARRIVAL" android:textSize="10sp" android:textColor="@color/gold"
+                                               ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:48: Warning: Avoid using sizes smaller than 11sp: 10sp [SmallSp]
+                        android:textSize="10sp" android:textColor="#8CFFFFFF"
+                        ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_order.xml:42: Warning: Avoid using sizes smaller than 11sp: 10sp [SmallSp]
+                android:textSize="10sp"
+                ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_product.xml:43: Warning: Avoid using sizes smaller than 11sp: 10sp [SmallSp]
+                android:textSize="10sp"
+                ~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SmallSp":
+   Avoid using sizes smaller than 11sp.
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:136: Warning: Missing autofillHints attribute [Autofill]
+                        <EditText android:id="@+id/et_promo"
+                         ~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:28: Warning: Missing autofillHints attribute [Autofill]
+        <EditText android:id="@+id/et_search"
+         ~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:312: Warning: Missing autofillHints attribute [Autofill]
+                    <EditText
+                     ~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_menu.xml:23: Warning: Missing autofillHints attribute [Autofill]
+            <EditText android:id="@+id/et_search" android:layout_width="match_parent"
+             ~~~~~~~~
+
+   Explanation for issues of type "Autofill":
+   Specify an autofillHints attribute when targeting SDK version 26 or higher
+   or explicitly specify that the view is not important for autofill. Your app
+   can help an autofill service classify the data correctly by providing the
+   meaning of each view that could be autofillable, such as views representing
+   usernames, passwords, credit card fields, email addresses, etc.
+
+   The hints can have any value, but it is recommended to use predefined
+   values like 'username' for a username or 'creditCardNumber' for a credit
+   card number. For a list of all predefined autofill hint constants, see the
+   AUTOFILL_HINT_ constants in the View reference at
+   https://developer.android.com/reference/android/view/View.html.
+
+   You can mark a view unimportant for autofill by specifying an
+   importantForAutofill attribute on that view or a parent view. See
+   https://developer.android.com/reference/android/view/View.html#setImportant
+   ForAutofill(int).
+
+   https://developer.android.com/guide/topics/text/autofill.html
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:190: Warning: Missing contentDescription attribute on image [ContentDescription]
+                        <ImageView android:id="@+id/iv_product_thumb"
+                         ~~~~~~~~~
+
+   Explanation for issues of type "ContentDescription":
+   Non-textual widgets like ImageViews and ImageButtons should use the
+   contentDescription attribute to specify a textual description of the widget
+   such that screen readers and other accessibility tools can adequately
+   describe the user interface.
+
+   Note that elements in application screens that are purely decorative and do
+   not provide any content or enable a user action should not have
+   accessibility content descriptions. In this case, set their descriptions to
+   @null. If your app's minSdkVersion is 16 or higher, you can instead set
+   these graphical elements' android:importantForAccessibility attributes to
+   no.
+
+   Note that for text fields, you should not set both the hint and the
+   contentDescription attributes since the hint will never be shown. Just set
+   the hint.
+
+   https://developer.android.com/guide/topics/ui/accessibility/apps#special-cases
+
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\account\AccountFragment.java:33: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvEmail.setText("Guest Account");
+                            ~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\detail\AddedToBagBottomSheet.java:40: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        tvName.setText(product.name + " added to bag!");
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\detail\AddedToBagBottomSheet.java:40: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        tvName.setText(product.name + " added to bag!");
+                                      ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\bag\BagFragment.java:178: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        ((TextView) view.findViewById(R.id.tv_discount)).setText("-" + PriceFormatter.format(discount));
+                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\bag\BagFragment.java:182: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            .setText("Place Order - " + PriceFormatter.format(total));
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\bag\BagFragment.java:182: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            .setText("Place Order - " + PriceFormatter.format(total));
+                     ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\detail\DetailFragment.java:82: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        ((TextView) view.findViewById(R.id.tv_reviews)).setText("(" + product.reviewCount + " reviews)");
+                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\detail\DetailFragment.java:82: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        ((TextView) view.findViewById(R.id.tv_reviews)).setText("(" + product.reviewCount + " reviews)");
+                                                                                            ~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\home\HomeFragment.java:49: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        tvGreeting.setText("Welcome back, " + (name.isEmpty() ? "Guest" : name) + " ☕");
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\home\HomeFragment.java:49: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        tvGreeting.setText("Welcome back, " + (name.isEmpty() ? "Guest" : name) + " ☕");
+                           ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\order\OrderFragment.java:87: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                title.setText("No cancelled orders");
+                              ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\order\OrderFragment.java:90: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                title.setText("No orders yet");
+                              ~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\order\OrderFragment.java:91: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                message.setText("Your orders will appear here");
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\success\SuccessFragment.java:55: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                ((TextView) view.findViewById(R.id.tv_pickup_time)).setText("Ready by " + time);
+                                                                            ~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\success\SuccessFragment.java:55: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                ((TextView) view.findViewById(R.id.tv_pickup_time)).setText("Ready by " + time);
+                                                                            ~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\track\TrackFragment.java:48: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        ((TextView) view.findViewById(R.id.tv_order_number)).setText("#" + order.orderNumber);
+                                                                     ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\track\TrackFragment.java:51: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            .setText(displayBranch(order.branchName) + " - #" + order.orderNumber);
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\track\TrackFragment.java:55: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvEta.setText("Est. ready in 12-15 mins");
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\track\TrackFragment.java:57: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvEta.setText("Picked up successfully");
+                          ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\track\TrackFragment.java:59: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvEta.setText("Order cancelled");
+                          ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\java\com\chimatcha\app\ui\track\TrackFragment.java:112: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            .setText("-" + PriceFormatter.format(order.discountIdr));
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\activity_splash.xml:48: Warning: Hardcoded string "Chi Matcha Logo", should use @string resource [HardcodedText]
+            android:contentDescription="Chi Matcha Logo"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\activity_splash.xml:53: Warning: Hardcoded string "PURE MATCHA, CRAFTED FRESH.", should use @string resource [HardcodedText]
+            android:text="PURE MATCHA, CRAFTED FRESH."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\activity_splash.xml:73: Warning: Hardcoded string "Loading…", should use @string resource [HardcodedText]
+            android:text="Loading…"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\menu\bottom_nav_menu.xml:5: Warning: Hardcoded string "Home", should use @string resource [HardcodedText]
+        android:title="Home"/>
+        ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\menu\bottom_nav_menu.xml:8: Warning: Hardcoded string "Menu", should use @string resource [HardcodedText]
+        android:title="Menu"/>
+        ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\menu\bottom_nav_menu.xml:11: Warning: Hardcoded string "Bag", should use @string resource [HardcodedText]
+        android:title="Bag"/>
+        ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\menu\bottom_nav_menu.xml:14: Warning: Hardcoded string "Order", should use @string resource [HardcodedText]
+        android:title="Order"/>
+        ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\menu\bottom_nav_menu.xml:17: Warning: Hardcoded string "Account", should use @string resource [HardcodedText]
+        android:title="Account"/>
+        ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\bottom_sheet_added.xml:19: Warning: Hardcoded string "Product", should use @string resource [HardcodedText]
+                android:contentDescription="Product"/>
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\bottom_sheet_added.xml:28: Warning: Hardcoded string "Added", should use @string resource [HardcodedText]
+                    android:contentDescription="Added"/>
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\bottom_sheet_added.xml:30: Warning: Hardcoded string "Added to Bag!", should use @string resource [HardcodedText]
+                    android:text="Added to Bag!" android:textSize="14sp"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\bottom_sheet_added.xml:44: Warning: Hardcoded string "Continue", should use @string resource [HardcodedText]
+            android:text="Continue" style="@style/Button.Outlined"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\bottom_sheet_added.xml:49: Warning: Hardcoded string "View Bag", should use @string resource [HardcodedText]
+            android:text="View Bag" style="@style/Button.Primary"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:16: Warning: Hardcoded string "Logo", should use @string resource [HardcodedText]
+            android:contentDescription="Logo"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:20: Warning: Hardcoded string "Settings", should use @string resource [HardcodedText]
+            android:src="@drawable/ic_settings" android:contentDescription="Settings"/>
+                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:42: Warning: Hardcoded string "Profile", should use @string resource [HardcodedText]
+                            android:contentDescription="Profile"/>
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:46: Warning: Hardcoded string "Elara Vance", should use @string resource [HardcodedText]
+                        android:text="Elara Vance" android:textSize="20sp" android:textColor="@color/white"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:53: Warning: Hardcoded string "⭐ GOLD MEMBER", should use @string resource [HardcodedText]
+                        android:text="⭐ GOLD MEMBER"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:73: Warning: Hardcoded string "2,450", should use @string resource [HardcodedText]
+                            android:text="2,450" android:textSize="20sp" android:textColor="@color/dark_green"
+                            ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:76: Warning: Hardcoded string "Points", should use @string resource [HardcodedText]
+                            android:text="Points" android:textSize="12sp" android:textColor="@color/text_muted"/>
+                            ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:84: Warning: Hardcoded string "3", should use @string resource [HardcodedText]
+                            android:text="3" android:textSize="20sp" android:textColor="@color/dark_green"
+                            ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:87: Warning: Hardcoded string "Vouchers", should use @string resource [HardcodedText]
+                            android:text="Vouchers" android:textSize="12sp" android:textColor="@color/text_muted"/>
+                            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:108: Warning: Hardcoded string "Profile", should use @string resource [HardcodedText]
+                                android:contentDescription="Profile"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:113: Warning: Hardcoded string "My Profile", should use @string resource [HardcodedText]
+                                android:text="My Profile" android:textSize="14sp" android:textColor="@color/text_dark"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:115: Warning: Hardcoded string "Personal info & preferences", should use @string resource [HardcodedText]
+                                android:text="Personal info &amp; preferences" android:textSize="11sp"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:119: Warning: Hardcoded string "Arrow", should use @string resource [HardcodedText]
+                            android:src="@drawable/ic_chevron_right" android:contentDescription="Arrow"/>
+                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:132: Warning: Hardcoded string "Vouchers", should use @string resource [HardcodedText]
+                                android:contentDescription="Vouchers"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:137: Warning: Hardcoded string "My Vouchers", should use @string resource [HardcodedText]
+                                android:text="My Vouchers" android:textSize="14sp" android:textColor="@color/text_dark"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:139: Warning: Hardcoded string "3 available", should use @string resource [HardcodedText]
+                                android:text="3 available" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:142: Warning: Hardcoded string "Arrow", should use @string resource [HardcodedText]
+                            android:src="@drawable/ic_chevron_right" android:contentDescription="Arrow"/>
+                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:155: Warning: Hardcoded string "Payment", should use @string resource [HardcodedText]
+                                android:contentDescription="Payment"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:160: Warning: Hardcoded string "Payment Methods", should use @string resource [HardcodedText]
+                                android:text="Payment Methods" android:textSize="14sp"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:164: Warning: Hardcoded string "Arrow", should use @string resource [HardcodedText]
+                            android:src="@drawable/ic_chevron_right" android:contentDescription="Arrow"/>
+                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:177: Warning: Hardcoded string "Branch", should use @string resource [HardcodedText]
+                                android:contentDescription="Branch"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:182: Warning: Hardcoded string "Branch Location", should use @string resource [HardcodedText]
+                                android:text="Branch Location" android:textSize="14sp"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:186: Warning: Hardcoded string "Arrow", should use @string resource [HardcodedText]
+                            android:src="@drawable/ic_chevron_right" android:contentDescription="Arrow"/>
+                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:199: Warning: Hardcoded string "Help", should use @string resource [HardcodedText]
+                                android:contentDescription="Help"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:204: Warning: Hardcoded string "Help Center", should use @string resource [HardcodedText]
+                                android:text="Help Center" android:textSize="14sp"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:208: Warning: Hardcoded string "Arrow", should use @string resource [HardcodedText]
+                            android:src="@drawable/ic_chevron_right" android:contentDescription="Arrow"/>
+                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:221: Warning: Hardcoded string "Logout", should use @string resource [HardcodedText]
+                                android:contentDescription="Logout"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:224: Warning: Hardcoded string "Logout", should use @string resource [HardcodedText]
+                            android:text="Logout" android:textSize="14sp" android:textColor="@color/error"/>
+                            ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:17: Warning: Hardcoded string "My Bag", should use @string resource [HardcodedText]
+            android:layout_weight="1" android:text="My Bag"
+                                      ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:28: Warning: Hardcoded string "🍃", should use @string resource [HardcodedText]
+            android:text="🍃" android:textSize="56sp" android:gravity="center"/>
+            ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:30: Warning: Hardcoded string "Your bag is empty", should use @string resource [HardcodedText]
+            android:text="Your bag is empty"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:34: Warning: Hardcoded string "Add some matcha goodness to get started!", should use @string resource [HardcodedText]
+            android:text="Add some matcha goodness to get started!"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:58: Warning: Hardcoded string "Order Items", should use @string resource [HardcodedText]
+                        android:text="Order Items" android:textSize="15sp"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:77: Warning: Hardcoded string "Pickup From", should use @string resource [HardcodedText]
+                        android:text="Pickup From" android:textSize="15sp"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:87: Warning: Hardcoded string "Central Park Mall", should use @string resource [HardcodedText]
+                                android:text="Central Park Mall" android:textSize="14sp"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:91: Warning: Hardcoded string "Level 1, Central Park Mall", should use @string resource [HardcodedText]
+                                android:text="Level 1, Central Park Mall"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:96: Warning: Hardcoded string "Change →", should use @string resource [HardcodedText]
+                            android:text="Change →" android:textSize="12sp" android:textColor="@color/gold"/>
+                            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:106: Warning: Hardcoded string "ASAP", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="ASAP"
+                                                      ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:113: Warning: Hardcoded string "Schedule Later", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Schedule Later"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:131: Warning: Hardcoded string "Promo Code", should use @string resource [HardcodedText]
+                        android:text="Promo Code" android:textSize="15sp"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:139: Warning: Hardcoded string "Enter code (try MATCHA10)", should use @string resource [HardcodedText]
+                            android:hint="Enter code (try MATCHA10)"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:145: Warning: Hardcoded string "Apply", should use @string resource [HardcodedText]
+                            android:text="Apply" android:textSize="12sp"
+                            ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:162: Warning: Hardcoded string "Payment Method", should use @string resource [HardcodedText]
+                        android:text="Payment Method" android:textSize="15sp"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:171: Warning: Hardcoded string "Wallet", should use @string resource [HardcodedText]
+                            android:contentDescription="Wallet"/>
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:173: Warning: Hardcoded string "E-Wallet", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="E-Wallet"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:186: Warning: Hardcoded string "Cash", should use @string resource [HardcodedText]
+                            android:contentDescription="Cash"/>
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:188: Warning: Hardcoded string "Cash", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Cash"
+                                                      ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:200: Warning: Hardcoded string "Card", should use @string resource [HardcodedText]
+                            android:contentDescription="Card"/>
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:202: Warning: Hardcoded string "Debit / Credit Card", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Debit / Credit Card"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:221: Warning: Hardcoded string "Order Summary", should use @string resource [HardcodedText]
+                        android:text="Order Summary" android:textSize="15sp"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:226: Warning: Hardcoded string "Subtotal", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Subtotal"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:230: Warning: Hardcoded string "Rp 0", should use @string resource [HardcodedText]
+                            android:text="Rp 0" android:textSize="13sp" android:textColor="@color/text_dark"/>
+                            ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:235: Warning: Hardcoded string "Promo Discount", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Promo Discount"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:239: Warning: Hardcoded string "-Rp 0", should use @string resource [HardcodedText]
+                            android:text="-Rp 0" android:textSize="13sp" android:textColor="@color/success"/>
+                            ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:244: Warning: Hardcoded string "Tax (11%)", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Tax (11%)"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:248: Warning: Hardcoded string "Rp 0", should use @string resource [HardcodedText]
+                            android:text="Rp 0" android:textSize="13sp" android:textColor="@color/text_dark"/>
+                            ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:255: Warning: Hardcoded string "Total", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Total"
+                                                      ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:259: Warning: Hardcoded string "Rp 0", should use @string resource [HardcodedText]
+                            android:text="Rp 0" android:textSize="15sp" android:textColor="@color/dark_green"/>
+                            ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:279: Warning: Hardcoded string "Place Order", should use @string resource [HardcodedText]
+                android:text="Place Order" style="@style/Button.Primary"/>
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:12: Warning: Hardcoded string "Back", should use @string resource [HardcodedText]
+            android:src="@drawable/ic_back" android:contentDescription="Back"/>
+                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:14: Warning: Hardcoded string "Branch Location", should use @string resource [HardcodedText]
+            android:layout_weight="1" android:text="Branch Location"
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:27: Warning: Hardcoded string "Search", should use @string resource [HardcodedText]
+            android:contentDescription="Search"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:30: Warning: Hardcoded string "Search branches...", should use @string resource [HardcodedText]
+            android:hint="Search branches..." android:background="@null"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:41: Warning: Hardcoded string "Map", should use @string resource [HardcodedText]
+                android:src="@drawable/ic_map" android:contentDescription="Map"
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_branch.xml:44: Warning: Hardcoded string "Jakarta Area · 3 Branches", should use @string resource [HardcodedText]
+                android:text="Jakarta Area · 3 Branches" android:textSize="12sp"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:28: Warning: Hardcoded string "Product", should use @string resource [HardcodedText]
+                    android:contentDescription="Product"/>
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:40: Warning: Hardcoded string "Back", should use @string resource [HardcodedText]
+                        android:contentDescription="Back"/>
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:47: Warning: Hardcoded string "Favorite", should use @string resource [HardcodedText]
+                        android:contentDescription="Favorite"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:54: Warning: Hardcoded string "Share", should use @string resource [HardcodedText]
+                        android:contentDescription="Share"/>
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:81: Warning: Hardcoded string "Rating", should use @string resource [HardcodedText]
+                            android:contentDescription="Rating"/>
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:109: Warning: Hardcoded string "Customize Your Drink", should use @string resource [HardcodedText]
+                        android:text="Customize Your Drink" android:textSize="16sp"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:114: Warning: Hardcoded string "Size", should use @string resource [HardcodedText]
+                        android:text="Size" android:textSize="13sp" android:textColor="@color/text_dark"
+                        ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:121: Warning: Hardcoded string "Regular", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Regular"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:129: Warning: Hardcoded string "Large +Rp5.000", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Large +Rp5.000"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:141: Warning: Hardcoded string "Ice Level", should use @string resource [HardcodedText]
+                        android:text="Ice Level" android:textSize="13sp" android:textColor="@color/text_dark"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:148: Warning: Hardcoded string "Normal Ice", should use @string resource [HardcodedText]
+                            android:text="Normal Ice" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:155: Warning: Hardcoded string "Less Ice", should use @string resource [HardcodedText]
+                            android:text="Less Ice" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:162: Warning: Hardcoded string "No Ice", should use @string resource [HardcodedText]
+                            android:text="No Ice" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:173: Warning: Hardcoded string "Sugar Level", should use @string resource [HardcodedText]
+                        android:text="Sugar Level" android:textSize="13sp" android:textColor="@color/text_dark"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:180: Warning: Hardcoded string "100%", should use @string resource [HardcodedText]
+                            android:text="100%" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:187: Warning: Hardcoded string "75%", should use @string resource [HardcodedText]
+                            android:text="75%" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:194: Warning: Hardcoded string "50%", should use @string resource [HardcodedText]
+                            android:text="50%" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:201: Warning: Hardcoded string "25%", should use @string resource [HardcodedText]
+                            android:text="25%" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:208: Warning: Hardcoded string "0%", should use @string resource [HardcodedText]
+                            android:text="0%" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:219: Warning: Hardcoded string "Milk Option", should use @string resource [HardcodedText]
+                        android:text="Milk Option" android:textSize="13sp" android:textColor="@color/text_dark"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:226: Warning: Hardcoded string "Fresh Milk", should use @string resource [HardcodedText]
+                            android:text="Fresh Milk" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:233: Warning: Hardcoded string "Oat Milk", should use @string resource [HardcodedText]
+                            android:text="Oat Milk" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:240: Warning: Hardcoded string "Almond", should use @string resource [HardcodedText]
+                            android:text="Almond" android:background="@drawable/selector_option_bg"
+                            ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:251: Warning: Hardcoded string "Add-ons (optional)", should use @string resource [HardcodedText]
+                        android:text="Add-ons (optional)" android:textSize="13sp"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:261: Warning: Hardcoded string "+ Matcha Foam", should use @string resource [HardcodedText]
+                                android:text="+ Matcha Foam"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:269: Warning: Hardcoded string "+ Boba", should use @string resource [HardcodedText]
+                                android:text="+ Boba"
+                                ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:281: Warning: Hardcoded string "+ Pudding", should use @string resource [HardcodedText]
+                                android:text="+ Pudding"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:289: Warning: Hardcoded string "+ Red Bean", should use @string resource [HardcodedText]
+                                android:text="+ Red Bean"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:310: Warning: Hardcoded string "Special Request", should use @string resource [HardcodedText]
+                        android:text="Special Request" android:textSize="14sp"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:317: Warning: Hardcoded string "Any special instructions...", should use @string resource [HardcodedText]
+                        android:hint="Any special instructions..."
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:345: Warning: Hardcoded string "Minus", should use @string resource [HardcodedText]
+                    android:src="@drawable/ic_minus" android:contentDescription="Minus"/>
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:348: Warning: Hardcoded string "1", should use @string resource [HardcodedText]
+                    android:text="1" android:textSize="16sp" android:textColor="@color/text_dark"
+                    ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:353: Warning: Hardcoded string "Plus", should use @string resource [HardcodedText]
+                    android:src="@drawable/ic_plus" android:contentDescription="Plus"/>
+                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:365: Warning: Hardcoded string "Add to Bag", should use @string resource [HardcodedText]
+                android:layout_weight="1" android:text="Add to Bag"
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_detail.xml:371: Warning: Hardcoded string "Place Order", should use @string resource [HardcodedText]
+                android:layout_weight="2" android:text="Place Order"
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:22: Warning: Hardcoded string "Chi Matcha", should use @string resource [HardcodedText]
+                android:contentDescription="Chi Matcha"/>
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:28: Warning: Hardcoded string "Notifications", should use @string resource [HardcodedText]
+                android:contentDescription="Notifications"/>
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:39: Warning: Hardcoded string "Location", should use @string resource [HardcodedText]
+                android:contentDescription="Location"/>
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:42: Warning: Hardcoded string "Select Branch", should use @string resource [HardcodedText]
+                android:layout_weight="1" android:text="Select Branch"
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:45: Warning: Hardcoded string "Change", should use @string resource [HardcodedText]
+                android:src="@drawable/ic_chevron_down" android:contentDescription="Change"/>
+                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:54: Warning: Hardcoded string "Good morning ☀️", should use @string resource [HardcodedText]
+                android:text="Good morning ☀️" android:textSize="13sp" android:textColor="@color/text_muted"/>
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:56: Warning: Hardcoded string "What's your matcha today?", should use @string resource [HardcodedText]
+                android:text="What's your matcha today?"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:69: Warning: Hardcoded string "Sakura Banner", should use @string resource [HardcodedText]
+                android:scaleType="centerCrop" android:contentDescription="Sakura Banner"/>
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:74: Warning: Hardcoded string "NEW ARRIVAL", should use @string resource [HardcodedText]
+                    android:text="NEW ARRIVAL" android:textSize="10sp" android:textColor="@color/gold"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:77: Warning: Hardcoded string "Sakura Matcha Latte", should use @string resource [HardcodedText]
+                    android:text="Sakura Matcha Latte" android:textSize="18sp" android:textColor="@color/dark_green"/>
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:83: Warning: Hardcoded string "Order Now", should use @string resource [HardcodedText]
+                    android:text="Order Now"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:87: Warning: Hardcoded string "Limited edition — Rp 39.000", should use @string resource [HardcodedText]
+                    android:text="Limited edition — Rp 39.000" android:textSize="12sp" android:textColor="@color/text_muted"/>
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:99: Warning: Hardcoded string "Rewards Banner", should use @string resource [HardcodedText]
+                android:scaleType="centerCrop" android:contentDescription="Rewards Banner"/>
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:105: Warning: Hardcoded string "Chi Rewards", should use @string resource [HardcodedText]
+                        android:text="Chi Rewards" android:textSize="16sp" android:textColor="@color/white"/>
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:107: Warning: Hardcoded string "2,450 points  •  3 vouchers available", should use @string resource [HardcodedText]
+                        android:text="2,450 points  •  3 vouchers available"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:111: Warning: Hardcoded string "Redeem →", should use @string resource [HardcodedText]
+                    android:text="Redeem →" android:textSize="13sp" android:textColor="@color/gold"
+                    ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:121: Warning: Hardcoded string "Featured Today", should use @string resource [HardcodedText]
+                android:layout_weight="1" android:text="Featured Today"
+                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_home.xml:125: Warning: Hardcoded string "See All →", should use @string resource [HardcodedText]
+                android:text="See All →" android:textSize="13sp" android:textColor="@color/gold"
+                ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:23: Warning: Hardcoded string "Chi Matcha Logo", should use @string resource [HardcodedText]
+            android:contentDescription="Chi Matcha Logo"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:28: Warning: Hardcoded string "Login to your account", should use @string resource [HardcodedText]
+            android:text="Login to your account"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:36: Warning: Hardcoded string "Welcome back! Please sign in to continue.", should use @string resource [HardcodedText]
+            android:text="Welcome back! Please sign in to continue."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:43: Warning: Hardcoded string "Email / Phone", should use @string resource [HardcodedText]
+            android:text="Email / Phone" android:textSize="13sp" android:textColor="@color/text_dark"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:55: Warning: Hardcoded string "your@email.com", should use @string resource [HardcodedText]
+                android:hint="your@email.com"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:60: Warning: Hardcoded string "Password", should use @string resource [HardcodedText]
+            android:text="Password" android:textSize="13sp" android:textColor="@color/text_dark"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:74: Warning: Hardcoded string "••••••••", should use @string resource [HardcodedText]
+                android:hint="••••••••"
+                ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:83: Warning: Hardcoded string "Forgot password?", should use @string resource [HardcodedText]
+            android:text="Forgot password?"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:94: Warning: Hardcoded string "Login", should use @string resource [HardcodedText]
+            android:text="Login"
+            ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:104: Warning: Hardcoded string " or continue with ", should use @string resource [HardcodedText]
+                android:text=" or continue with " android:textSize="12sp"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:115: Warning: Hardcoded string "Continue as Guest", should use @string resource [HardcodedText]
+            android:text="Continue as Guest"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:125: Warning: Hardcoded string "No account? ", should use @string resource [HardcodedText]
+                android:text="No account? " android:textSize="13sp" android:textColor="@color/text_muted"/>
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_login.xml:129: Warning: Hardcoded string "Sign Up", should use @string resource [HardcodedText]
+                android:text="Sign Up" android:textSize="13sp" android:textColor="@color/dark_green"
+                ~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_menu.xml:12: Warning: Hardcoded string "Our Menu", should use @string resource [HardcodedText]
+            android:text="Our Menu" android:textSize="22sp" android:textColor="@color/dark_green"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_menu.xml:15: Warning: Hardcoded string "Fresh matcha crafted with care", should use @string resource [HardcodedText]
+            android:text="Fresh matcha crafted with care"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_menu.xml:22: Warning: Hardcoded string "Search", should use @string resource [HardcodedText]
+                android:contentDescription="Search"/>
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_menu.xml:24: Warning: Hardcoded string "Search menu...", should use @string resource [HardcodedText]
+                android:layout_height="match_parent" android:hint="Search menu..."
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_order.xml:10: Warning: Hardcoded string "My Orders", should use @string resource [HardcodedText]
+            android:text="My Orders" android:textSize="26sp" android:textColor="@color/dark_green"
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_order.xml:19: Warning: Hardcoded string "Active", should use @string resource [HardcodedText]
+                android:text="Active" android:background="@drawable/bg_order_tab_selector"
+                ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_order.xml:25: Warning: Hardcoded string "Completed", should use @string resource [HardcodedText]
+                android:text="Completed" android:background="@drawable/bg_order_tab_selector"
+                ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_order.xml:31: Warning: Hardcoded string "Cancelled", should use @string resource [HardcodedText]
+                android:text="Cancelled" android:background="@drawable/bg_order_tab_selector"
+                ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_order.xml:51: Warning: Hardcoded string "Orders", should use @string resource [HardcodedText]
+            android:contentDescription="Orders"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_order.xml:54: Warning: Hardcoded string "No cancelled orders", should use @string resource [HardcodedText]
+            android:text="No cancelled orders" android:textSize="14sp" android:textColor="@color/text_muted"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_order.xml:59: Warning: Hardcoded string "Your orders will appear here", should use @string resource [HardcodedText]
+            android:text="Your orders will appear here" android:textSize="13sp"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:20: Warning: Hardcoded string "Logo", should use @string resource [HardcodedText]
+            android:contentDescription="Logo"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:22: Warning: Hardcoded string "Create an account", should use @string resource [HardcodedText]
+            android:text="Create an account" android:textSize="22sp"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:25: Warning: Hardcoded string "Join Chi Matcha for exclusive rewards and fast ordering.", should use @string resource [HardcodedText]
+            android:text="Join Chi Matcha for exclusive rewards and fast ordering."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:29: Warning: Hardcoded string "Full Name", should use @string resource [HardcodedText]
+            android:text="Full Name" android:textSize="13sp" android:textColor="@color/text_dark"
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:37: Warning: Hardcoded string "Your full name", should use @string resource [HardcodedText]
+                android:layout_height="wrap_content" android:hint="Your full name"
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:41: Warning: Hardcoded string "Email", should use @string resource [HardcodedText]
+            android:text="Email" android:textSize="13sp" android:textColor="@color/text_dark"
+            ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:49: Warning: Hardcoded string "your@email.com", should use @string resource [HardcodedText]
+                android:layout_height="wrap_content" android:hint="your@email.com"
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:53: Warning: Hardcoded string "Password", should use @string resource [HardcodedText]
+            android:text="Password" android:textSize="13sp" android:textColor="@color/text_dark"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:62: Warning: Hardcoded string "Min 6 characters", should use @string resource [HardcodedText]
+                android:layout_height="wrap_content" android:hint="Min 6 characters"
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:66: Warning: Hardcoded string "Confirm Password", should use @string resource [HardcodedText]
+            android:text="Confirm Password" android:textSize="13sp" android:textColor="@color/text_dark"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:75: Warning: Hardcoded string "Repeat password", should use @string resource [HardcodedText]
+                android:layout_height="wrap_content" android:hint="Repeat password"
+                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:84: Warning: Hardcoded string "I agree to the Terms & Privacy Policy", should use @string resource [HardcodedText]
+                android:text="I agree to the Terms &amp; Privacy Policy"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:90: Warning: Hardcoded string "Create Account", should use @string resource [HardcodedText]
+            android:text="Create Account" style="@style/Button.Primary"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:95: Warning: Hardcoded string "Already have an account? ", should use @string resource [HardcodedText]
+                android:text="Already have an account? " android:textSize="13sp"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_signup.xml:98: Warning: Hardcoded string "Login", should use @string resource [HardcodedText]
+                android:layout_height="wrap_content" android:text="Login"
+                                                     ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_success.xml:16: Warning: Hardcoded string "Success", should use @string resource [HardcodedText]
+            android:contentDescription="Success"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_success.xml:19: Warning: Hardcoded string "Order Placed!", should use @string resource [HardcodedText]
+        android:text="Order Placed!" android:textSize="26sp" android:textColor="@color/dark_green"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_success.xml:22: Warning: Hardcoded string "Your moment of Yutori is being prepared.", should use @string resource [HardcodedText]
+        android:text="Your moment of Yutori is being prepared." android:textSize="13sp"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_success.xml:36: Warning: Hardcoded string "Order Number", should use @string resource [HardcodedText]
+                    android:layout_weight="1" android:text="Order Number"
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_success.xml:45: Warning: Hardcoded string "Est. Pickup", should use @string resource [HardcodedText]
+                    android:layout_weight="1" android:text="Est. Pickup"
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_success.xml:56: Warning: Hardcoded string "Branch", should use @string resource [HardcodedText]
+                    android:layout_weight="1" android:text="Branch"
+                                              ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_success.xml:67: Warning: Hardcoded string "View Order Status", should use @string resource [HardcodedText]
+        android:text="View Order Status" style="@style/Button.Primary"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_success.xml:72: Warning: Hardcoded string "Back to Menu", should use @string resource [HardcodedText]
+        android:text="Back to Menu" style="@style/Button.Outlined"/>
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:15: Warning: Hardcoded string "Back", should use @string resource [HardcodedText]
+            android:src="@drawable/ic_back" android:contentDescription="Back"/>
+                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:17: Warning: Hardcoded string "Track Order", should use @string resource [HardcodedText]
+            android:layout_weight="1" android:text="Track Order"
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:47: Warning: Hardcoded string "CURRENT STATUS", should use @string resource [HardcodedText]
+                        android:text="CURRENT STATUS"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:52: Warning: Hardcoded string "Freshly Crafting", should use @string resource [HardcodedText]
+                        android:text="Freshly Crafting"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:61: Warning: Hardcoded string "Time", should use @string resource [HardcodedText]
+                            android:contentDescription="Time"/>
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:64: Warning: Hardcoded string "Est. ready in 12-15 mins", should use @string resource [HardcodedText]
+                            android:text="Est. ready in 12-15 mins"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:71: Warning: Hardcoded string "Branch", should use @string resource [HardcodedText]
+                            android:contentDescription="Branch"/>
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:88: Warning: Hardcoded string "Order Timeline", should use @string resource [HardcodedText]
+                        android:text="Order Timeline"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:107: Warning: Hardcoded string "Order Placed", should use @string resource [HardcodedText]
+                                android:text="Order Placed" android:textSize="13sp" android:textColor="@color/text_muted"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:128: Warning: Hardcoded string "Being Prepared", should use @string resource [HardcodedText]
+                                android:text="Being Prepared" android:textSize="13sp" android:textColor="@color/text_muted"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:149: Warning: Hardcoded string "Ready for Pickup", should use @string resource [HardcodedText]
+                                android:text="Ready for Pickup" android:textSize="13sp" android:textColor="@color/text_muted"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:165: Warning: Hardcoded string "Picked Up", should use @string resource [HardcodedText]
+                                android:text="Picked Up" android:textSize="13sp" android:textColor="@color/text_muted"/>
+                                ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:183: Warning: Hardcoded string "Order Summary", should use @string resource [HardcodedText]
+                        android:text="Order Summary" android:textSize="15sp"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:219: Warning: Hardcoded string "Pickup", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Pickup"
+                                                      ~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:229: Warning: Hardcoded string "Payment", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Payment"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:239: Warning: Hardcoded string "Subtotal", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Subtotal"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:249: Warning: Hardcoded string "Discount", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Discount"
+                                                      ~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:259: Warning: Hardcoded string "Tax", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Tax"
+                                                      ~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_track.xml:270: Warning: Hardcoded string "Total", should use @string resource [HardcodedText]
+                            android:layout_weight="1" android:text="Total"
+                                                      ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_welcome.xml:17: Warning: Hardcoded string "Sakura Matcha", should use @string resource [HardcodedText]
+            android:contentDescription="Sakura Matcha"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_welcome.xml:35: Warning: Hardcoded string "Chi Matcha Logo", should use @string resource [HardcodedText]
+            android:contentDescription="Chi Matcha Logo"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_welcome.xml:51: Warning: Hardcoded string "Welcome tonChi Matcha", should use @string resource [HardcodedText]
+            android:text="Welcome to\nChi Matcha"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_welcome.xml:60: Warning: Hardcoded string "Order fresh matcha, customize your drink, and skip the queue.", should use @string resource [HardcodedText]
+            android:text="Order fresh matcha, customize your drink, and skip the queue."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_welcome.xml:70: Warning: Hardcoded string "Login", should use @string resource [HardcodedText]
+            android:text="Login"
+            ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_welcome.xml:78: Warning: Hardcoded string "Sign Up", should use @string resource [HardcodedText]
+            android:text="Sign Up"
+            ~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_welcome.xml:87: Warning: Hardcoded string "Continue as Guest →", should use @string resource [HardcodedText]
+            android:text="Continue as Guest →"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_branch.xml:15: Warning: Hardcoded string "Branch", should use @string resource [HardcodedText]
+                android:scaleType="centerCrop" android:contentDescription="Branch"/>
+                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_branch.xml:35: Warning: Hardcoded string "Address", should use @string resource [HardcodedText]
+                    android:contentDescription="Address"/>
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_branch.xml:45: Warning: Hardcoded string "Hours", should use @string resource [HardcodedText]
+                    android:contentDescription="Hours"/>
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_branch.xml:59: Warning: Hardcoded string "Select This Branch", should use @string resource [HardcodedText]
+                android:text="Select This Branch"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_cart.xml:13: Warning: Hardcoded string "Product", should use @string resource [HardcodedText]
+            android:scaleType="centerCrop" android:contentDescription="Product"/>
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_cart.xml:33: Warning: Hardcoded string "Minus", should use @string resource [HardcodedText]
+                android:src="@drawable/ic_minus" android:contentDescription="Minus"/>
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_cart.xml:36: Warning: Hardcoded string "1", should use @string resource [HardcodedText]
+                android:text="1" android:textSize="14sp" android:gravity="center"/>
+                ~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_cart.xml:40: Warning: Hardcoded string "Plus", should use @string resource [HardcodedText]
+                android:src="@drawable/ic_plus" android:contentDescription="Plus"
+                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_cart.xml:45: Warning: Hardcoded string "Delete", should use @string resource [HardcodedText]
+                android:src="@drawable/ic_trash" android:contentDescription="Delete"/>
+                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_order.xml:73: Warning: Hardcoded string "Product", should use @string resource [HardcodedText]
+                    android:contentDescription="Product"/>
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_order.xml:82: Warning: Hardcoded string "Product", should use @string resource [HardcodedText]
+                    android:contentDescription="Product"/>
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_order.xml:176: Warning: Hardcoded string "Rate Order", should use @string resource [HardcodedText]
+                android:text="Rate Order"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_order.xml:187: Warning: Hardcoded string "Reorder", should use @string resource [HardcodedText]
+                android:text="Reorder"
+                ~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_order.xml:197: Warning: Hardcoded string "Track Order", should use @string resource [HardcodedText]
+                android:text="Track Order"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_product.xml:22: Warning: Hardcoded string "Product Image", should use @string resource [HardcodedText]
+            android:contentDescription="Product Image"/>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\item_product.xml:70: Warning: Hardcoded string "Add to bag", should use @string resource [HardcodedText]
+                    android:contentDescription="Add to bag"/>
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:71: Warning: When you define paddingStart you should probably also define paddingEnd for right-to-left symmetry [RtlSymmetry]
+                        android:gravity="center" android:paddingStart="20dp">
+                                                 ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_account.xml:82: Warning: When you define paddingStart you should probably also define paddingEnd for right-to-left symmetry [RtlSymmetry]
+                        android:gravity="center" android:paddingStart="20dp">
+                                                 ~~~~~~~~~~~~~~~~~~~~
+D:\Project UX\test\ChiMatcha\app\src\main\res\layout\fragment_bag.xml:140: Warning: When you define paddingStart you should probably also define paddingEnd for right-to-left symmetry [RtlSymmetry]
+                            android:paddingStart="14dp" android:textSize="13sp"
+                            ~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RtlSymmetry":
+   If you specify padding or margin on the left side of a layout, you should
+   probably also specify padding on the right side (and vice versa) for
+   right-to-left layout symmetry.
+
+2 errors, 423 warnings

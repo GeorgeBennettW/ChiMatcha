@@ -1,0 +1,4 @@
+com.chimatcha.app.test.app-androidTest-0 D:\Project UX\ChiMatcha\ChiMatcha\app\build\generated\res\resValues\androidTest\debug
+com.chimatcha.app.test.app-mergeDebugAndroidTestResources-1 D:\Project UX\ChiMatcha\ChiMatcha\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.chimatcha.app.test.app-mergeDebugAndroidTestResources-2 D:\Project UX\ChiMatcha\ChiMatcha\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.chimatcha.app.test.app-debugAndroidTest-3 D:\Project UX\ChiMatcha\ChiMatcha\app\build\intermediates\merged_res\debugAndroidTest\mergeDebugAndroidTestResources

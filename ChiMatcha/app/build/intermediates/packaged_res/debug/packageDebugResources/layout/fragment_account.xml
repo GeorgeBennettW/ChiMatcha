@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_cream">
+    <!-- Topbar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="20dp" android:paddingEnd="16dp">
+        <ImageView android:layout_width="100dp" android:layout_height="50dp"
+            android:src="@drawable/chi_matcha_logo"
+                android:scaleType="centerInside"
+                android:adjustViewBounds="true"
+                android:background="@null"
+                android:padding="0dp" android:layout_weight="0"
+            android:contentDescription="Logo"/>
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+        <ImageButton android:layout_width="40dp" android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_settings" android:contentDescription="Settings"/>
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingBottom="24dp">
+            <!-- Profile Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="22dp" app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/dark_green">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="20dp" android:gravity="center_horizontal">
+                    <FrameLayout android:layout_width="84dp" android:layout_height="84dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/bg_profile_ring">
+                        <ImageView android:layout_width="72dp" android:layout_height="72dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/profile_picture"
+                            android:scaleType="centerCrop"
+                            android:contentDescription="Profile"/>
+                    </FrameLayout>
+                    <TextView android:id="@+id/tv_user_name"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Elara Vance" android:textSize="20sp" android:textColor="@color/white"
+                        android:layout_marginBottom="4dp"/>
+                    <TextView android:id="@+id/tv_user_email"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textSize="13sp" android:textColor="#99FFFFFF"
+                        android:layout_marginBottom="10dp"/>
+                    <TextView android:id="@+id/tv_member_badge"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="⭐ GOLD MEMBER"
+                        android:textSize="11sp" android:textColor="@color/dark_green"
+                        android:background="@drawable/bg_gold_member"
+                        android:paddingStart="10dp" android:paddingEnd="10dp"
+                        android:paddingTop="4dp" android:paddingBottom="4dp"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <!-- Points Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_points"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp" app:cardElevation="3dp"
+                app:cardBackgroundColor="@color/white">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="68dp"
+                    android:orientation="horizontal">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:orientation="vertical"
+                        android:gravity="center" android:paddingStart="20dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="2,450" android:textSize="20sp" android:textColor="@color/dark_green"
+                            android:layout_marginBottom="2dp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Points" android:textSize="12sp" android:textColor="@color/text_muted"/>
+                    </LinearLayout>
+                    <View android:layout_width="1dp" android:layout_height="match_parent"
+                        android:background="@color/beige"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:orientation="vertical"
+                        android:gravity="center" android:paddingStart="20dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="3" android:textSize="20sp" android:textColor="@color/dark_green"
+                            android:layout_marginBottom="2dp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Vouchers" android:textSize="12sp" android:textColor="@color/text_muted"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <!-- Menu List -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                app:cardCornerRadius="20dp" app:cardElevation="3dp"
+                app:cardBackgroundColor="@color/white">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:paddingTop="8dp" android:paddingBottom="8dp">
+                    <LinearLayout android:id="@+id/item_profile"
+                        android:layout_width="match_parent" android:layout_height="56dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingStart="16dp" android:paddingEnd="16dp"
+                        android:background="?attr/selectableItemBackground">
+                        <FrameLayout android:layout_width="36dp" android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_container" android:layout_marginEnd="14dp">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                                android:layout_gravity="center" android:src="@drawable/ic_user"
+                                android:contentDescription="Profile"/>
+                        </FrameLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="My Profile" android:textSize="14sp" android:textColor="@color/text_dark"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Personal info &amp; preferences" android:textSize="11sp"
+                                android:textColor="@color/text_muted"/>
+                        </LinearLayout>
+                        <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                            android:src="@drawable/ic_chevron_right" android:contentDescription="Arrow"/>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/soft_beige" android:layout_marginStart="66dp"/>
+                    <LinearLayout android:id="@+id/item_vouchers"
+                        android:layout_width="match_parent" android:layout_height="56dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingStart="16dp" android:paddingEnd="16dp"
+                        android:background="?attr/selectableItemBackground">
+                        <FrameLayout android:layout_width="36dp" android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_container" android:layout_marginEnd="14dp">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                                android:layout_gravity="center" android:src="@drawable/ic_gift"
+                                android:contentDescription="Vouchers"/>
+                        </FrameLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="My Vouchers" android:textSize="14sp" android:textColor="@color/text_dark"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="3 available" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                        </LinearLayout>
+                        <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                            android:src="@drawable/ic_chevron_right" android:contentDescription="Arrow"/>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/soft_beige" android:layout_marginStart="66dp"/>
+                    <LinearLayout android:id="@+id/item_payment"
+                        android:layout_width="match_parent" android:layout_height="56dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingStart="16dp" android:paddingEnd="16dp"
+                        android:background="?attr/selectableItemBackground">
+                        <FrameLayout android:layout_width="36dp" android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_container" android:layout_marginEnd="14dp">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                                android:layout_gravity="center" android:src="@drawable/ic_wallet"
+                                android:contentDescription="Payment"/>
+                        </FrameLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Payment Methods" android:textSize="14sp"
+                                android:textColor="@color/text_dark"/>
+                        </LinearLayout>
+                        <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                            android:src="@drawable/ic_chevron_right" android:contentDescription="Arrow"/>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/soft_beige" android:layout_marginStart="66dp"/>
+                    <LinearLayout android:id="@+id/item_branches"
+                        android:layout_width="match_parent" android:layout_height="56dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingStart="16dp" android:paddingEnd="16dp"
+                        android:background="?attr/selectableItemBackground">
+                        <FrameLayout android:layout_width="36dp" android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_container" android:layout_marginEnd="14dp">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                                android:layout_gravity="center" android:src="@drawable/ic_pin"
+                                android:contentDescription="Branch"/>
+                        </FrameLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Branch Location" android:textSize="14sp"
+                                android:textColor="@color/text_dark"/>
+                        </LinearLayout>
+                        <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                            android:src="@drawable/ic_chevron_right" android:contentDescription="Arrow"/>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/soft_beige" android:layout_marginStart="66dp"/>
+                    <LinearLayout android:id="@+id/item_help"
+                        android:layout_width="match_parent" android:layout_height="56dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingStart="16dp" android:paddingEnd="16dp"
+                        android:background="?attr/selectableItemBackground">
+                        <FrameLayout android:layout_width="36dp" android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_container" android:layout_marginEnd="14dp">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                                android:layout_gravity="center" android:src="@drawable/ic_help"
+                                android:contentDescription="Help"/>
+                        </FrameLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Help Center" android:textSize="14sp"
+                                android:textColor="@color/text_dark"/>
+                        </LinearLayout>
+                        <ImageView android:layout_width="16dp" android:layout_height="16dp"
+                            android:src="@drawable/ic_chevron_right" android:contentDescription="Arrow"/>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/soft_beige" android:layout_marginStart="66dp"/>
+                    <LinearLayout android:id="@+id/item_logout"
+                        android:layout_width="match_parent" android:layout_height="56dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:paddingStart="16dp" android:paddingEnd="16dp"
+                        android:background="?attr/selectableItemBackground">
+                        <FrameLayout android:layout_width="36dp" android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_container_red" android:layout_marginEnd="14dp">
+                            <ImageView android:layout_width="20dp" android:layout_height="20dp"
+                                android:layout_gravity="center" android:src="@drawable/ic_logout"
+                                android:contentDescription="Logout"/>
+                        </FrameLayout>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Logout" android:textSize="14sp" android:textColor="@color/error"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

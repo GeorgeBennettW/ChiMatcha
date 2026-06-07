@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_cream"
+    android:gravity="center" android:paddingStart="24dp" android:paddingEnd="24dp">
+    <!-- Success Icon -->
+    <FrameLayout android:layout_width="140dp" android:layout_height="140dp"
+        android:background="@drawable/bg_success_icon" android:layout_marginBottom="24dp">
+        <ImageView android:id="@+id/iv_success"
+            android:layout_width="90dp" android:layout_height="90dp"
+            android:layout_gravity="center"
+            android:src="@drawable/order_success_icon"
+            android:scaleType="fitCenter"
+            android:background="@null"
+            android:contentDescription="Success"/>
+    </FrameLayout>
+    <TextView android:id="@+id/tv_success_title"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Order Placed!" android:textSize="26sp" android:textColor="@color/dark_green"
+        android:layout_marginBottom="8dp" android:alpha="0"/>
+    <TextView android:id="@+id/tv_success_subtitle"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Your moment of Yutori is being prepared." android:textSize="13sp"
+        android:textColor="@color/text_muted" android:gravity="center"
+        android:lineSpacingMultiplier="1.5" android:layout_marginBottom="28dp" android:alpha="0"/>
+    <!-- Detail card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_success_detail"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="28dp" android:alpha="0"
+        app:cardCornerRadius="20dp" app:cardElevation="4dp"
+        app:cardBackgroundColor="@color/white">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="20dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Order Number"
+                    android:textSize="13sp" android:textColor="@color/text_muted"/>
+                <TextView android:id="@+id/tv_order_number"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="13sp" android:textColor="@color/text_dark"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Est. Pickup"
+                    android:textSize="13sp" android:textColor="@color/text_muted"/>
+                <TextView android:id="@+id/tv_pickup_time"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="13sp" android:textColor="@color/text_dark"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="@color/gold" android:layout_marginTop="4dp" android:layout_marginBottom="8dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="Branch"
+                    android:textSize="13sp" android:textColor="@color/text_muted"/>
+                <TextView android:id="@+id/tv_branch"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="13sp" android:textColor="@color/text_dark"/>
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_track"
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="View Order Status" style="@style/Button.Primary"
+        android:layout_marginBottom="12dp" android:alpha="0"/>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_back_menu"
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:text="Back to Home" style="@style/Button.Outlined" android:alpha="0"/>
+</LinearLayout>

@@ -1,0 +1,341 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_cream">
+
+    <!-- Toolbar (always visible) -->
+    <LinearLayout android:id="@+id/toolbar_bag"
+        android:layout_width="match_parent" android:layout_height="56dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="20dp" android:paddingEnd="20dp"
+        android:background="@color/bg_cream"
+        app:layout_constraintTop_toTopOf="parent">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="My Bag"
+            android:textSize="20sp" android:textColor="@color/dark_green"/>
+    </LinearLayout>
+
+    <!-- EMPTY STATE (shown when cart is empty) -->
+    <LinearLayout android:id="@+id/layout_empty_bag"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:gravity="center"
+        android:padding="48dp" android:visibility="gone"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🍃" android:textSize="56sp" android:gravity="center"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Your bag is empty"
+            android:textSize="20sp" android:textColor="@color/dark_green"
+            android:layout_marginTop="16dp" android:gravity="center"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Add some matcha goodness to get started!"
+            android:textSize="13sp" android:textColor="@color/text_muted"
+            android:layout_marginTop="6dp" android:gravity="center"/>
+    </LinearLayout>
+
+    <!-- FILLED STATE: Scroll content (hidden when cart is empty) -->
+    <androidx.core.widget.NestedScrollView android:id="@+id/scroll_bag_content"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:paddingTop="56dp" android:paddingBottom="100dp"
+        android:clipToPadding="false" android:visibility="gone"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Cart Items Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                android:layout_marginTop="8dp" android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp" app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/white">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Order Items" android:textSize="15sp"
+                        android:textColor="@color/dark_green" android:layout_marginBottom="8dp"/>
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_cart"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Pickup Branch Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp" app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/white">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Pickup From" android:textSize="15sp"
+                        android:textColor="@color/dark_green" android:layout_marginBottom="10dp"/>
+                    <LinearLayout android:id="@+id/layout_pickup_branch"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:background="?attr/selectableItemBackground" android:padding="4dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:id="@+id/tv_pickup_branch_name"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Central Park Mall" android:textSize="14sp"
+                                android:textColor="@color/text_dark"/>
+                            <TextView android:id="@+id/tv_pickup_branch_addr"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Level 1, Central Park Mall"
+                                android:textSize="12sp" android:textColor="@color/text_muted"
+                                android:layout_marginTop="2dp"/>
+                        </LinearLayout>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Change →" android:textSize="12sp" android:textColor="@color/gold"/>
+                    </LinearLayout>
+
+                    <!-- Pickup Time Toggle -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+                        android:orientation="horizontal" android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_search_bar">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_pickup_asap"
+                            android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" android:text="ASAP"
+                            android:background="@drawable/bg_pickup_toggle_selector"
+                            android:textColor="@color/selector_pickup_text" android:textSize="13sp"
+                            style="?attr/borderlessButtonStyle"/>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_pickup_schedule"
+                            android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" android:text="Schedule Later"
+                            android:background="@drawable/bg_pickup_toggle_selector"
+                            android:textColor="@color/selector_pickup_text" android:textSize="13sp"
+                            style="?attr/borderlessButtonStyle"/>
+                    </LinearLayout>
+
+                    <!-- ASAP hint (shown only when ASAP is selected) -->
+                    <TextView
+                        android:id="@+id/tv_asap_hint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="⏱ Estimated wait: ~15 minutes"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_muted"
+                        android:layout_marginTop="8dp"
+                        android:paddingStart="4dp"
+                        android:visibility="visible"/>
+
+                    <!-- Scheduled time picker row (shown only when Schedule Later is selected) -->
+                    <LinearLayout
+                        android:id="@+id/layout_scheduled_time"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="10dp"
+                        android:background="?attr/selectableItemBackground"
+                        android:padding="6dp"
+                        android:visibility="gone">
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@drawable/ic_clock"
+                            android:tint="@color/gold"
+                            android:layout_marginEnd="8dp"
+                            android:contentDescription="Time"/>
+                        <TextView
+                            android:id="@+id/tv_scheduled_time"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Tap to choose pickup time"
+                            android:textSize="13sp"
+                            android:textColor="@color/text_dark"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Change →"
+                            android:textSize="12sp"
+                            android:textColor="@color/gold"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Promo Code Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp" app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/white">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Promo Code" android:textSize="15sp"
+                        android:textColor="@color/dark_green" android:layout_marginBottom="10dp"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:background="@drawable/bg_input_cream">
+                        <EditText android:id="@+id/et_promo"
+                            android:layout_width="0dp" android:layout_height="match_parent"
+                            android:layout_weight="1" android:background="@null"
+                            android:hint="Enter code (try MATCHA10)"
+                            android:paddingStart="14dp" android:textSize="13sp"
+                            android:inputType="textCapCharacters"/>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_apply_promo"
+                            android:layout_width="88dp" android:layout_height="36dp"
+                            android:text="Apply" android:textSize="12sp"
+                            android:paddingTop="0dp"
+                            android:paddingBottom="0dp"
+                            android:layout_marginEnd="4dp"
+                            style="@style/Button.Primary"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Payment Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp" app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/white">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Payment Method" android:textSize="15sp"
+                        android:textColor="@color/dark_green" android:layout_marginBottom="10dp"/>
+                    <LinearLayout android:id="@+id/layout_pay_wallet"
+                        android:layout_width="match_parent" android:layout_height="48dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:background="@drawable/bg_payment_selected" android:padding="12dp"
+                        android:layout_marginBottom="8dp">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@drawable/ic_wallet" android:layout_marginEnd="10dp"
+                            android:contentDescription="Wallet"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="E-Wallet"
+                            android:textSize="13sp" android:textColor="@color/dark_green"/>
+                        <RadioButton android:id="@+id/radio_pay_wallet"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:checked="true" android:clickable="false"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/layout_pay_cash"
+                        android:layout_width="match_parent" android:layout_height="48dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:background="@drawable/bg_payment_unselected" android:padding="12dp"
+                        android:layout_marginBottom="8dp">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@drawable/ic_tag" android:layout_marginEnd="10dp"
+                            android:contentDescription="Cash"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Cash"
+                            android:textSize="13sp" android:textColor="@color/text_dark"/>
+                        <RadioButton android:id="@+id/radio_pay_cash"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:checked="false" android:clickable="false"/>
+                    </LinearLayout>
+                    <LinearLayout android:id="@+id/layout_pay_card"
+                        android:layout_width="match_parent" android:layout_height="48dp"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:background="@drawable/bg_payment_unselected" android:padding="12dp">
+                        <ImageView android:layout_width="18dp" android:layout_height="18dp"
+                            android:src="@drawable/ic_card" android:layout_marginEnd="10dp"
+                            android:contentDescription="Card"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Debit / Credit Card"
+                            android:textSize="13sp" android:textColor="@color/text_dark"/>
+                        <RadioButton android:id="@+id/radio_pay_card"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:checked="false" android:clickable="false"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Order Summary Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+                android:layout_marginBottom="12dp"
+                app:cardCornerRadius="20dp" app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/white">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="16dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Order Summary" android:textSize="15sp"
+                        android:textColor="@color/dark_green" android:layout_marginBottom="12dp"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Subtotal"
+                            android:textSize="13sp" android:textColor="@color/text_muted"/>
+                        <TextView android:id="@+id/tv_subtotal"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Rp 0" android:textSize="13sp" android:textColor="@color/text_dark"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Promo Discount"
+                            android:textSize="13sp" android:textColor="@color/text_muted"/>
+                        <TextView android:id="@+id/tv_discount"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="-Rp 0" android:textSize="13sp" android:textColor="@color/success"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Tax (11%)"
+                            android:textSize="13sp" android:textColor="@color/text_muted"/>
+                        <TextView android:id="@+id/tv_tax"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Rp 0" android:textSize="13sp" android:textColor="@color/text_dark"/>
+                    </LinearLayout>
+                    <!-- Pickup time summary row -->
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:layout_marginBottom="10dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Pickup"
+                            android:textSize="13sp" android:textColor="@color/text_muted"/>
+                        <TextView android:id="@+id/tv_pickup_summary"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="ASAP ~15 min" android:textSize="13sp" android:textColor="@color/text_dark"/>
+                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp"
+                        android:background="@color/beige" android:layout_marginBottom="10dp"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Total"
+                            android:textSize="15sp" android:textColor="@color/dark_green"/>
+                        <TextView android:id="@+id/tv_total"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Rp 0" android:textSize="15sp" android:textColor="@color/dark_green"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Place Order Button (hidden when cart empty) -->
+    <LinearLayout android:id="@+id/layout_place_order"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:background="@color/white"
+        android:elevation="8dp" android:visibility="gone"
+        android:layout_gravity="bottom">
+        <View android:layout_width="match_parent" android:layout_height="1dp"
+            android:background="@color/beige"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="16dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_place_order"
+                android:layout_width="match_parent" android:layout_height="52dp"
+                android:text="Place Order" style="@style/Button.Primary"/>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
